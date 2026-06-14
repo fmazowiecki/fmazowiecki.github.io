@@ -6,6 +6,7 @@
 % packages --------------------------------------------------------------------
 
 % \usepackage{}
+\usepackage{stmaryrd}
 \usepackage{bbold}
 \usepackage{varwidth}
 \usepackage{mathdots}
@@ -87,12 +88,17 @@
 	\iBzH[0.6]
 	\bzCenter[bzEB, scale=1.4]{linear recurrence sequences}
 
-	\iBzH[2.2]
+	\iBzH[1.2]
 	\bzCenter{Filip Mazowiecki}
 	\iBzH[0.4]
 	\bzCenter[scale=0.7]{\sc Uniwersytet Warszawski}
 
-	\iBzH[1.8]
+	\iBzH[0.8]
+	\bzCenter{Based on works with:}
+	\bzCenter{Micha{\"{e}}l Cadilhac, Lorenzo Clemente, Maria Donten-Bury, Charles Paperman,}
+	\bzCenter{Micha\l{} Pilipczuk, Cristian Riveros, G{\'{e}}raud S{\'{e}}nizergues, Aleksander Wi\'{s}niewski}
+
+	\iBzH[0.8]
 	\bzCenter{SAMSA 2026}
 
 }
@@ -161,7 +167,7 @@ $}
 
 \bzOn{
 \bzItem{Closure properties, given LRS $a_n$, $b_n$:}
-\bzText[bzRed]{$c_n = a_n + b_n$, \quad $c_n = a_n \cdot b_n$, \quad $c_n = a_n * b_n = \sum_{i<n}a_i \cdot b_{n-i-1}$}
+\bzText[bzRed,bzM]{$c_n = a_n + b_n$, \quad $c_n = a_n \cdot b_n$, \quad $c_n = a_n * b_n = \sum_{i<n}a_i \cdot b_{n-i-1}$}
 }
 
 \iBzH[1]
@@ -200,6 +206,11 @@ $}
 
 \bzOn{
 \bzItem{LRS are weighted automata for $|\Sigma| = 1$.}
+\bzText[bzRed]{$a^* \equiv \N$, \quad hence $\Aa : \N \to \Q$}
+}
+
+\bzOn{
+\bzText{Minimal degree and closure properties of LRS follow easily}
 }
 
 \iBzH[1]
@@ -251,10 +262,42 @@ $}
 }
 \end{bzFrame}
 
-%holonomic
+%polyrec formally
 \begin{bzFrame}
 \bzOn{
-\bzCenter[bzEB]{Holonomic/P-recursive sequences}
+\bzCenter[bzEB]{Polyrec formally}
+
+\iBzH[1]
+
+\bzCenter[bzRed]{$\bzEq{
+& a^1_{n+1} = P_1(a^1_n,\ldots,a^k_n) \\
+& a^2_{n+1} = P_2(a^1_n,\ldots,a^k_n) \\
+& \vdots \\
+& a^k_{n+1} = P_k(a^1_n,\ldots,a^k_n)
+}$}
+
+\iBzH[5]
+
+\bzText{For some fixed polynomials $P_1$, \ldots, $P_k$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{$a_n = a^1_n$ \; is the defined sequence}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText[bzBlue]{If $P_i$ are rational functions this is a larger class called ratrec}
+}
+\end{bzFrame}
+
+%algebraic
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Algebraic sequences}
 
 \iBzH[1]
 
@@ -265,14 +308,55 @@ $}
 \iBzH[1]
 
 \bzOn{
-\bzText{Equivalently: allow polynomials (in $n$) in the recursion}
+\bzText{Generating function satisfy a polynomial equation $P(x,A(x)) = 0$}
+}
+
+\iBzH[1]
+
+
+\bzOn{
+\bzText{Example $C_n$ Catalan numbers}
+\bzText[bzRed]{$1 - C(x) + xC(x)^2 = 0$}
 }
 
 \iBzH[1]
 
 \bzOn{
-\bzText{Example $a_n = n!$}
-\bzText[bzRed]{$a_0 = 1$, \quad $a_{n+1} = a_n \cdot n$}
+\bzText{Example $a_n = {2n \choose n}$}
+\bzText[bzRed]{$(1-4x)A(x)^2 - 1 = 0$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Example $a_n = C_n + a_n$}
+}
+\end{bzFrame}
+
+%holonomic
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Algebraic sequences a bit more formally}
+
+\iBzH[1]
+
+\bzText{Take a CFG and add a weight to each rule}
+\bzText{Derivation tree: product of weights, sum over all derivation trees}
+}
+
+\bzOn{
+\bzText{For unary alphabet the grammar defines a system of polynomial equations}
+}
+
+\bzOn{
+\bzText{(that can be eliminated, leaving one equation)}
+}
+
+\iBzH[1]
+
+\bzOn{
+ \bzText{{\bf Algebraic sequences are contained in holonomic sequences}}
+ \bzText[bzBlue]{allow polynomials (in $n$) in the recursion}
 }
 
 \iBzH[1]
@@ -285,7 +369,8 @@ $}
 \iBzH[1]
 
 \bzOn{
-\bzText{Example $a_n = C_n + n!$, \quad $a_n = C_n \cdot n!$, \quad $a_n = C_n * n!$}
+\bzText{Example $a_n = n!$}
+\bzText[bzRed]{$a_0 = 1$, \quad $a_{n+1} = a_n \cdot n$}
 }
 \end{bzFrame}
 
@@ -303,8 +388,8 @@ $}
 \iBzH[1]
 
 \bzOn{
-\bzText{MSO formula evaluate to $0$ or $1$, \quad constants evaluate to themselves,}
-\bzText{$\wedge$, $\vee$ become $\cdot$ and $+$, \quad $\exists$,  $\forall$ become $\sum$ and $\prod$}
+\bzText{MSO formula evaluate to $0$ or $1$, \quad constants}
+\bzText{$\exists$,  $\forall$ become $\sum$ and $\prod$}
 }
 
 \iBzH[1]
@@ -320,17 +405,96 @@ $}
 \bzText{Example $a_n = 2^n$ and $b_n = 2^{2^n}$}
 \bzText[bzRed]{$a_n = \sum_X 1$, \quad $b_n = \prod_X 1$}
 }
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Example $a_n = 2^{2^n} + n!$, \quad or \; $a_n = 2^{2^n} \cdot n!$}
+}
+\end{bzFrame}
+
+%wmso formally
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{MSO sequences formally}
+
+\iBzH[1]
+
+\bzText{Atomic formulas: $q \in \Q$, where $\sem{q} = q$, \quad MSO formulas, where $\sem{\varphi} \in \set{0,1}$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{binary operators: $+$ and $\cdot$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{$\sum_x$, $\sum_X$, $\prod_x$, $\prod_X$ quantifiers}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText[bzBlue]{$\sum_X \prod_x \varphi$ are weighted automata}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText[bzBlue]{$\sum_x \prod_x \varphi$ are polynomially ambiguous weighted automata}
+}
 \end{bzFrame}
 
 %expressivness 
 \begin{bzFrame}
 \bzOn{
-\bzCenter[bzEB]{Three nonlinear extensions}
+\bzCenter[bzEB]{Nonlinear extensions summary}
 
+\iBzH[3]
 
+\node[bzC,ellipse,draw,inner sep=1mm,scale=1.5,fill=bzRed!30] (lrs) at (0,-4) {LRS \\ (weighted automata)};
+}
+
+\bzOn{
+\node[bzC,ellipse,draw,inner sep=1mm,scale=1.5,fill=bzBlue!20] (poly) at (-6,-8) {polyrec};
+
+\node[bzC,ellipse,draw,inner sep=1mm,scale=1.5,fill=bzBlue!50] (rat) at (-6,-11) {ratrec};
+
+\path
+(lrs) edge[->,>=stealth] (poly)
+(poly) edge[->,>=stealth] (rat)
+;
+}
+
+\bzOn{
+\node[bzC,ellipse,draw,inner sep=1mm,scale=1.5,fill=bzOrange!20] (alg) at (0,-8) {algebraic};
+
+\node[bzC,ellipse,draw,inner sep=1mm,scale=1.5,fill=bzOrange!50] (holo) at (0,-11) {holonomic};
+
+\path
+(lrs) edge[->,>=stealth] (alg)
+(alg) edge[->,>=stealth] (holo)
+(holo) edge[->,>=stealth] (rat)
+;
+}
+
+\bzOn{
+\node[bzC,ellipse,draw,inner sep=1mm,scale=1.5,fill=bzGreen!20] (mso) at (6,-8) {mso};
+
+\path
+(lrs) edge[->,>=stealth] (mso)
+;
+}
+
+\iBzH[9]
+
+\bzOn{
+\bzText{Goal: show that there are no other inclusions.}
 }
 \end{bzFrame}
-
 
 %asymptotics
 \begin{bzFrame}
@@ -341,22 +505,651 @@ $}
 
 \bzText{Bound on $|a_n| \le f(n)$?}
 }
+
+\iBzH[1]
+
+\bzOn{
+\background{bzRed!30}{1}
+\bzItem{For LRS and algebraic $f(n) = c^n$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\background{bzOrange!30}{1}
+\bzItem{For holonomic $f(n) = c^{n\log n}$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\background{bzGreen!30}{1}
+\bzItem{For polyec, ratrec and mso $f(n) = c^{d^n}$}
+}
+
+\iBzH[2]
+
+\bzOn{
+\bzText{Corollary: holonomic cannot contain polyrec or mso}
+}
+
+\bzOn{
+\bzText{Also algebraic are strictly contained in holonomic}
+}
 \end{bzFrame}
 
+%periodic
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Sequences modulo primes}
+
+\iBzH[1]
+
+\bzText{Assume $a_n \in \N$, \quad define $b_n = a_n \mod p$.}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{For Fibonacci $\mod 2$ we get: $0,1,1,0,1,1,0,\ldots$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{For $n!$ we get: $b_0 = 1,\;  b_1 = 1, \; b_2 = ?, \ldots, b_p = 0,\; b_{p+1} = 0, \ldots$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{In general for polyrec }
+
+\iBzH[0.5]
+
+\bzText[bzRed]{$\bzEq{
+& a^1_{n+1} = P_1(a^1_n,\ldots,a^k_n) \mod p \\
+& a^2_{n+1} = P_2(a^1_n,\ldots,a^k_n) \mod p \\
+& \vdots \\
+& a^k_{n+1} = P_k(a^1_n,\ldots,a^k_n) \mod p
+}$}
+}
+
+\iBzH[3.5]
+
+\bzOn{
+\bzText{This makes sense for $p$ big enough ($a^i_n \in \Q$)}
+}
+\end{bzFrame}
+
+%periodic2
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Sequences modulo primes}
+
+\iBzH[1]
+
+\bzText{Corollary: for $p$ big enough polyrec $\mod p$ are ultimately periodic}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzTheorem{Droste and Gastin 2005, Wi\'{s}niewski 2025}{MSO sequences $\mod p$ are ultimately periodic.}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Catalan numbers $C_n$ are odd iff $n = 2^m - 1$}
+}
+
+\iBzH[0.5]
+
+\bzOn{
+\bzText{More generally they are not ultimately periodic modulo any prime}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Corollary: polyrec and MSO sequences do not contain algebraic}
+\bzText{(in particular polyrec is strictly smaller than ratrec)}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText[bzRed]{It remains to compare polyrec/ratrec with MSO sequences}
+}
+\end{bzFrame}
+
+%notpolyrec
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{An MSO sequence which is not polyrec}
+
+\iBzH[1]
+
+\bzText{$\prod_{x} \sum_y 1$, \quad i.e.\ $a_n =n^n$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{How to show it's not polyrec?}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzItem{Asymptotic argument?}
+\bzText[bzRed]{$n! \le  n^n \le 3^n \cdot n!$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzItem{Ultimate periodicity?}
+\bzText[bzRed]{$a_{n + p(p-1)} = (n+p(p-1))^{n+p(p-1)}$}
+}
+
+\iBzH[0.5]
+
+\bzOn{
+\bzText[bzRed]{$\equiv n^n \cdot n^{p(p-1)} \equiv n^n \mod p$}
+}
+\end{bzFrame}
+
+%cancelling polynomial
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Cancelling polynomials}
+
+\iBzH[1]
+
+\bzDefinition{}{A sequence  $a_n$ admits a cancelling polynomial if there exists $k\in \N$ and}
+\bzText{nonzero $Z \in \Q[x_0,\ldots,x_k]$ such that $Z(a_n,a_{n+1},\ldots,a_{n+k}) = 0$ for all $n$.}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{For $a_n = 2^{2^n}$ consider $k=1$ and $Z(x_0,x_1) = (x_0)^2 - x_1$}
+\bzText{works since $a_{n+1} = (a_n)^2$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{For $a_n = n!$ observe that}
+\bzText[bzRed]{$\frac{(n+2)!}{(n+1)!} = \frac{(n+1)!}{(n)!} + 1$}
+}
+
+\iBzH[0.5]
+
+\bzOn{
+\bzText{Take $k=2$ and $Z(x_0,x_1,x_2) = x_2\cdot x_0 - (x_1)^2 - x_1\cdot x_0$}
+}
+\end{bzFrame}
+
+%cancelling polynomial
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Cancelling polynomials}
+
+\iBzH[1]
+
+\bzTheorem{}{Polyrec and ratrec sequences admit cancelling polynomials}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzTheorem{}{$n^n$ does not admit a cancelling polynomial}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{(See part 2 of the talk)}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Corollary: polyrec and ratrec do not contain MSO sequences}
+}
+\end{bzFrame}
+
+%notMSO
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{A polyrec sequence which is not an MSO sequence}
+
+\iBzH[1]
+
+\bzText{Well, we don't know.}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzConjecture{}{$a_n = F_{F_n}$ is not an MSO sequence, where $F_n$ is Fibonacci}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{(nested Fibonacci, double exponential growth)}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Nothing convincing to support the conjecture}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Maybe that double exponential comes from $\prod_X$}
+}
+\end{bzFrame}
+
+%composingLRS
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Composing LRS over $\N$}
+
+\iBzH[1]
+
+\bzTheorem{S{\'{e}}nizergues}{If $a_n$, $b_n$ are LRS $\N \to \N$ then $c_n = a_{b_n}$ is polyrec}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{In particular $F_{F_n}$ is polyrec}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Recall that $F_{n+2} = F_{n+1} + F_n$ \quad and $F_{n} =
+\begin{pmatrix}
+0 & 1
+\end{pmatrix}
+\begin{pmatrix}
+0 & 1\\
+1 & 1
+\end{pmatrix}^n
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix}
+$}
+}
+
+\iBzH[2]
+
+\bzOn{
+\bzText{$F_{F_n} = \begin{pmatrix}
+0 & 1
+\end{pmatrix}
+\begin{pmatrix}
+0 & 1\\
+1 & 1
+\end{pmatrix}^{F_n}
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 & 1
+\end{pmatrix}
+\begin{pmatrix}
+0 & 1\\
+1 & 1
+\end{pmatrix}^{F_{n-1}}
+\begin{pmatrix}
+0 & 1\\
+1 & 1
+\end{pmatrix}^{F_{n-2}}
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix}
+$
+}
+}
+
+\iBzH[2]
+
+\bzOn{
+\path (-5.5, -11.2) edge[bzBraceU] (-3.7, -11.2);
+\path (0.8, -11.2) edge[bzBraceU] (5.6, -11.2);
+
+\bzText{To express this we use 8 sequences}
+\bzText{$a_n$, $b_n$, $c_n$, $d_n$ (Fibonacci), $x_n$, $y_n$, $z_n$, $w_n$ (previous Fibonacci)}
+}
+\end{bzFrame}
+
+%composing2
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Composing LRS over $\N$}
+
+\iBzH[2]
+
+\bzText{$\begin{pmatrix}
+a_{n+1} & b_{n+1}\\
+c_{n+1} & d_{n+1}
+\end{pmatrix}
+=
+\begin{pmatrix}
+a_{n} & b_{n}\\
+c_{n} & d_{n}
+\end{pmatrix}
+\begin{pmatrix}
+x_{n} & y_{n}\\
+z_{n} & w_{n}
+\end{pmatrix}
+$
+}
+}
+
+
+\iBzH[2]
+
+\bzOn{
+\bzText{For example $a_{n+1} = a_n\cdot x_n + b_n \cdot z_n$}
+}
+
+\iBzH[2]
+
+\bzOn{
+\bzText{$\begin{pmatrix}
+x_{n+1} & y_{n+1}\\
+z_{n+1} & w_{n+1}
+\end{pmatrix}
+=
+\begin{pmatrix}
+a_{n} & b_{n}\\
+c_{n} & d_{n}
+\end{pmatrix}
+$
+}
+}
+
+\iBzH[2]
+
+
+\bzOn{
+\bzText{It so happens that $F_{F_n} = c_n$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText[bzRed]{Note that we can compose only once (asymptotics)}
+}
+\end{bzFrame}
+
+%twodef
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Two definitions of sequences}
+
+\iBzH[1]
+
+\bzText{For LRS}
+
+\iBzH[0.5]
+
+\bzList{$a_{n+k} = \sum_{i=0}^{k-1} \alpha_i a_{n+i}$ \quad (one sequence)}
+}
+
+\iBzH[0.5]
+
+\bzOn{
+\bzList{$a_n = I^{\transpose}M^nF$ \quad (system of sequences)}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Of course a system can remember previous $k$ values}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Conversely see part 2}
+}
+\end{bzFrame}
+
+%simplepolyrec
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{One sequence definition for polyrec?}
+
+\iBzH[1]
+
+\bzText{$a_{n+k} = P(a_n,a_{n+1},\ldots,a_{n+k-1})$ for some $P \in \Q[x_0,\ldots,x_{k-1}]$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Cancelling polynomial is almost this}
+\bzText{but doesn't have to be linear in $a_{n+k}$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{For $n!$ it was $a_{n+2}\cdot a_n - (a_{n+1})^2 - a_{n+1} \cdot a_{n} = 0$.}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzProposition{}{Not possible for $a_n = n!$.}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Asymptotic reasons (next slide)}
+}
+\end{bzFrame}
+
+%simplepolyrec
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{$n!$ not definable by one polynomial}
+
+\iBzH[1]
+
+\bzText{Suppose $a_{n+k} = P(a_n,a_{n+1},\ldots,a_{n+k-1})$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{$P = Q+A$, where $A$ is the sum of all monomials of degree at most $1$}
+}
+
+\iBzH
+
+\bzOn{
+\bzText{Observation: $|A(a_n,a_{n+1},\ldots,a_{n+k-1})| < c \cdot (n+k-1)! < (n+k)!$}
+}
+
+\iBzH
+
+\bzOn{
+\bzText{This is almost true $(n!)^2 \mid Q(a_n,a_{n+1},\ldots,a_{n+k-1})$}
+}
+
+\iBzH[0.5]
+
+\bzOn{
+\bzText{But $(n!)^2$ is too big to divide $(n+k)!$}
+}
+
+\iBzH
+
+\bzOn{
+\bzText{Thus $Q = 0$ (contradiction)}
+}
+\end{bzFrame}
+
+%simpleratrec
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{What about ratrec definable by one polynomial?}
+
+\iBzH[1]
+
+\bzText{$a_{n+k} = R(a_n,a_{n+1},\ldots,a_{n+k-1})$ for some $R \in \Q(x_0,\ldots,x_{k-1})$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{For $n!$ we have $a_{n+2} = \frac{(a_{n+1})^2}{a_n} + a_{n+1}$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{For Catalan numbers we have $C_{n+2}
+=
+\frac{2C_{n+1}(C_{n+1}+8C_n)}
+{10C_n-C_{n+1}}
+$
+}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzConjecture{}{ratrec can be defined with one sequence}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzTheorem{Tabuguia and Worrell 2024}{This is true for holonomic sequences}
+}
+
+\end{bzFrame}
+
+%difficulties
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Problematic sequence}
+
+\iBzH
+
+\bzText{Let $P_m(x) = x(x-1)\ldots (x-m)$ for $m \in \N$}
+}
+
+\iBzH
+
+\bzOn{
+\bzText{$u_n = P_m(n)$}
+\bzText{Can be defined as a system of $d = 2$ sequences (using $b_n = n$)}
+}
+
+\iBzH
+
+\bzOn{
+\bzText{One would conjecture that the recursion depth is $k = f(d)$}
+\bzText[bzRed]{$a_{n+k} = R(a_n,a_{n+1},\ldots,a_{n+k-1})$}
+}
+
+\iBzH
+
+\bzOn{
+\bzText{Then if $a_0,a_{1},\ldots,a_{k-1}, a_k = 0$ then $a_{n} = 0$}
+}
+
+\iBzH
+
+\bzOn{
+\bzText{But the first nonzero element depends on $m$ (independent of $d = 2$)}
+}
+\end{bzFrame}
+
+%ratrec
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Possible application}
+
+\iBzH[1]
+
+\bzText{Checking if ratrec is well-defined is Skolem hard}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{But the conjecture could be applied to polyrec}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{If $k = f(?)$ is ``small'' this gives an efficient algorithm for zeroness}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Currently we know PSPACE-hardness and Ackermann upper bound.}
+}
+\end{bzFrame}
 
 %CONCLUSIONS
 \begin{bzFrame}%[show]
 \bzOn{
 \bzCenter[bzEB]{Conclusion}
 
-	\iBzH[1]
+\iBzH[1]
 
-\bzItem{Boundedness proof is inspired by {\color{gray}[Simon 1994]}}
-	\iBzH[1]
-\bzText{we believe it should work in more dimensions}
+\bzItem{polyrec is interesting}
+
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzItem{ratrec is interesting}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzItem{Are MSO sequences interesting?}
 }
 
 \end{bzFrame}
+
+%recall
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Cancelling polynomial for polyrec and ratrec}
+
+\iBzH[1]
+
+\bzText{Recall LRS $a_n = I^{\transpose}M^nF$ \quad (system of sequences)}
+}
+\end{bzFrame}
+
 
 % =============================================================================
 
