@@ -278,7 +278,7 @@ $}
 
 \iBzH[5]
 
-\bzText{For some fixed polynomials $P_1$, \ldots, $P_k$}
+\bzText{For some fixed polynomials $P_1$, \ldots, $P_k \in Q[x_1\ldots,x_k]$}
 }
 
 \iBzH[1]
@@ -309,6 +309,7 @@ $}
 
 \bzOn{
 \bzText{Generating function satisfy a polynomial equation $P(x,A(x)) = 0$}
+\bzText[bzRed]{$A(x) = \sum_{i=0}^\infty a_i \cdot x^i$, \quad where $a_n$ is the sequence}
 }
 
 \iBzH[1]
@@ -403,7 +404,7 @@ $}
 
 \bzOn{
 \bzText{Example $a_n = 2^n$ and $b_n = 2^{2^n}$}
-\bzText[bzRed]{$a_n = \sum_X 1$, \quad $b_n = \prod_X 1$}
+\bzText[bzRed]{$a_n = \sum_X 1$, \quad $b_n = \prod_X 2$}
 }
 
 \iBzH[1]
@@ -426,25 +427,25 @@ $}
 \iBzH[1]
 
 \bzOn{
-\bzText{binary operators: $+$ and $\cdot$}
+\bzText{binary operators: $+$ and $\cdot$ \quad (instead of $\vee$ and $\wedge$)}
 }
 
 \iBzH[1]
 
 \bzOn{
-\bzText{$\sum_x$, $\sum_X$, $\prod_x$, $\prod_X$ quantifiers}
+\bzText{$\sum_x$, $\sum_X$, $\prod_x$, $\prod_X$ quantifiers \quad (instead of $\exists_x$, $\exists_X$, $\forall_x$, $\forall_X$)}
 }
 
 \iBzH[1]
 
 \bzOn{
-\bzText[bzBlue]{$\sum_X \prod_x \varphi$ are weighted automata}
+\bzText[bzBlue]{$(\sum_X)^* \prod_x \varphi$ are weighted automata}
 }
 
 \iBzH[1]
 
 \bzOn{
-\bzText[bzBlue]{$\sum_x \prod_x \varphi$ are polynomially ambiguous weighted automata}
+\bzText[bzBlue]{$(\sum_x)^* \prod_x \varphi$ are polynomially ambiguous weighted automata}
 }
 \end{bzFrame}
 
@@ -487,6 +488,10 @@ $}
 \path
 (lrs) edge[->,>=stealth] (mso)
 ;
+}
+
+\bzOn{
+\node at (7,-5) {$\rightarrow$ means inclusion};
 }
 
 \iBzH[9]
@@ -563,7 +568,7 @@ $}
 \iBzH[1]
 
 \bzOn{
-\bzText{In general for polyrec }
+\bzText{In general for polyrec we eventually get a cycle}
 
 \iBzH[0.5]
 
@@ -714,6 +719,14 @@ $}
 \bzOn{
 \bzText{(See part 2 of the talk)}
 }
+
+\iBzH[1]
+
+\bzOn{
+\bzText{This is not unique, consider $k = 0$ and $(x_0)^2 - 1$}
+\bzText{Cancelling polynomial of any (not polyrec even) sequence over $\set{-1,1}$}
+}
+
 
 \iBzH[1]
 
@@ -997,7 +1010,7 @@ $
 \iBzH[0.5]
 
 \bzOn{
-\bzText{But $(n!)^2$ is too big to divide $(n+k)!$}
+\bzText{But $(n!)^2$ is too big to divide $(n+k)! - A(a_n,a_{n+1},\ldots,a_{n+k-1})$}
 }
 
 \iBzH
@@ -1055,19 +1068,7 @@ $
 
 \iBzH
 
-\bzText{Let $P_m(x) = x(x-1)\ldots (x-m)$ for $m \in \N$}
-}
-
-\iBzH
-
-\bzOn{
-\bzText{$u_n = P_m(n)$}
-\bzText{Can be defined as a system of $d = 2$ sequences (using $b_n = n$)}
-}
-
-\iBzH
-
-\bzOn{
+\bzText{Given a ratrec defined with $d$ sequences}
 \bzText{One would conjecture that the recursion depth is $k = f(d)$}
 \bzText[bzRed]{$a_{n+k} = R(a_n,a_{n+1},\ldots,a_{n+k-1})$}
 }
@@ -1075,13 +1076,29 @@ $
 \iBzH
 
 \bzOn{
-\bzText{Then if $a_0,a_{1},\ldots,a_{k-1}, a_k = 0$ then $a_{n} = 0$}
+\bzText{Let $P_m(x) = x(x-1)\ldots (x-m)$ for $m \in \N$}
+
+\bzText{$u_n = P_m(n)$}
 }
 
 \iBzH
 
 \bzOn{
-\bzText{But the first nonzero element depends on $m$ (independent of $d = 2$)}
+
+\bzText{Can be defined as a system of $d = 2$ sequences (using $b_n = n$)}
+}
+
+
+\iBzH
+
+\bzOn{
+\bzText{In general if $a_0,a_{1},\ldots,a_{k-1}, a_k = 0$ then $a_{n} = 0$}
+}
+
+\iBzH
+
+\bzOn{
+\bzText{But the first nonzero element of $u_n$ depends on $m$ (independent of $d = 2$)}
 }
 \end{bzFrame}
 
@@ -1147,9 +1164,119 @@ $
 \iBzH[1]
 
 \bzText{Recall LRS $a_n = I^{\transpose}M^nF$ \quad (system of sequences)}
+
+\iBzH[0.5]
+
+\bzText{Goal: $a_{n+k} = \sum_{i=0}^{k-1} \alpha_i a_{n+i}$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Consider $R: \Q^k \to \Q^{k+1}$}
+
+\iBzH[0.5]
+
+\bzText[bzRed]{$R(\vec{x}) = (I^{\transpose}M^0 \vec{x}, I^{\transpose}M^0 \vec{x}, \ldots, I^{\transpose}M^k \vec{x})$}
+}
+
+\iBzH[0.5]
+
+\bzOn{
+\bzText{Let $\vec{u}_n = M^n F$}
+
+\iBzH[0.5]
+
+\bzText[bzRed]{$R(\vec{u}_n) = (a_n,a_{n+1},\ldots, a_{n+k})$}
+}
+
+\iBzH[0.5]
+
+\bzOn{
+\bzText{$R$ has a nontrivial kernel}
+
+\bzText{which defines the recursion}
+}
+
+\end{bzFrame}
+
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Cancelling polynomial for polyrec and ratrec}
+
+\iBzH[1]
+
+\bzText{$\bzEq{
+& a^1_{n+1} = P_1(a^1_n,\ldots,a^k_n) \\
+& a^2_{n+1} = P_2(a^1_n,\ldots,a^k_n) \\
+& \vdots \\
+& a^k_{n+1} = P_k(a^1_n,\ldots,a^k_n)
+}$}
+
+\iBzH[4]
+
+\bzText{Goal nonzero $Z \in \Q[x_0,\ldots, x_k]$ such that $Z(a_n,a_{n+1}\ldots, a_{n+k}) =0$ for all $n$}
+\bzText[bzRed]{$a_n = a_n^1$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzTheorem{}{In $\Q(x_1,\ldots,x_k)$ every $k+1$ elements are algebraically dependent.}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Define $P_i^t \in \Q[x_1,\ldots,x_k]$}
+\bzText[bzRed]{$P_i^0(x_1,\ldots,x_k) = x_i$, \quad and $P_i^t(\vec{x}) = P_i(P_1^{t-1}(\vec{x}),\ldots P_k^{t-1}(\vec{x}))$.}
+}
+
+\end{bzFrame}
+
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{Cancelling polynomial for polyrec and ratrec}
+
+\iBzH[1]
+
+\bzText{Observation: $P_i^t(a_n^1,\ldots,a_n^k) = a_{n+t}^i$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Consider the polynomials $P_1^0,P_1^1, \ldots P_k^1 \in \Q[x_1,\ldots,x_k]$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{They are algebraically dependent}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{So there is $R \in \Q[x_1,\ldots,x_k]$, which is the cancelling polynomial for $a_n$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Note: we can assume $R \in \Z[x_1,\ldots,x_k]$}
 }
 \end{bzFrame}
 
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{No cancelling polynomial for $n^n$}
+
+\iBzH[1]
+
+\bzText{Suppose }
+}
+\end{bzFrame}
 
 % =============================================================================
 
