@@ -148,7 +148,7 @@ $}
 \bzOn{
 
     \bzText{Can be also defined by  {\textcolor{bzRed}{$a_{n+3} = 3a_{n+2} - 3a_{n+1} + a_n$}}}
-    \bzText{In general $u_{n+k} = \sum_{i=0}^{k-1} \alpha_i u_{n+i}$}
+    \bzText{In general $u_{n+k} = \sum\limits_{i=0}^{k-1} \alpha_i u_{n+i}$}
 }
 \end{bzFrame}
 
@@ -167,7 +167,7 @@ $}
 
 \bzOn{
 \bzItem{Closure properties, given LRS $a_n$, $b_n$:}
-\bzText[bzRed,bzM]{$c_n = a_n + b_n$, \quad $c_n = a_n \cdot b_n$, \quad $c_n = a_n * b_n = \sum_{i<n}a_i \cdot b_{n-i-1}$}
+\bzText[bzRed,bzM]{$c_n = a_n + b_n$, \quad $c_n = a_n \cdot b_n$, \quad $c_n = a_n * b_n = \sum\limits_{i<n}a_i \cdot b_{n-i-1}$}
 }
 
 \iBzH[1]
@@ -921,7 +921,7 @@ $
 
 \iBzH[0.5]
 
-\bzList{$a_{n+k} = \sum_{i=0}^{k-1} \alpha_i a_{n+i}$ \quad (one sequence)}
+\bzList{$a_{n+k} = \sum\limits_{i=0}^{k-1} \alpha_i a_{n+i}$ \quad (one sequence)}
 }
 
 \iBzH[0.5]
@@ -1167,7 +1167,7 @@ $
 
 \iBzH[0.5]
 
-\bzText{Goal: $a_{n+k} = \sum_{i=0}^{k-1} \alpha_i a_{n+i}$}
+\bzText{Goal: $a_{n+k} = \sum\limits_{i=0}^{k-1} \alpha_i a_{n+i}$}
 }
 
 \iBzH[1]
@@ -1274,7 +1274,142 @@ $
 
 \iBzH[1]
 
-\bzText{Suppose }
+\bzLemma{}{Suppose $0 \neq Z \in \Z[x_0,\ldots,x_k]$. There exists $P_1,\ldots,P_m,Q_1,\ldots,Q_m \in \Z[x]$}
+\bzText{s.t.\ $Z(n^n,(n+1)^{n+1},\ldots,(n+k)^{n+k}) = \sum\limits_{i=1}^m P_i(n)^n \cdot Q_i(n)$ for all $n$.}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText[bzRed]{Important: all polynomials are nonzero, and $P_i$ are pairwise different.}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Proof: take a monomial $M(x_0,\ldots,x_k) = c \cdot\prod\limits_{j = 0}^k x_j^{d_j}$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{$M(n^n,\ldots, (n+k)^{n+k}) = c \cdot \prod\limits_{j = 0}^k (n+j)^{d_j(n+j)}$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Take $P_i = \prod\limits_{j=0}^k (x+j)^{d_j}$}
+}
+\end{bzFrame}
+
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{No cancelling polynomial for $n^n$}
+
+\iBzH[1]
+
+\bzText{Suppose $\sum\limits_{i=1}^m P_i(n)^n \cdot Q_i(n) = 0$ for all $n$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzItem{Idea: $P_i(\textcolor{bzBlue}{n})^{\textcolor{bzRed}{n}}$ make them independent}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzLemma{}{For every prime $p$, and $a,b \in \Z$ s.t. $b > 0$}
+\bzText{$\sum\limits_{i=1}^m P_i(a)^b \cdot Q_i(a) \equiv 0 \mod p$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Take $n > b$ s.t.\ $n \equiv a \mod p$ and $n \equiv b \mod p-1$.}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Observe $Q_i(n) \equiv Q_i(a) \mod p$, and $P_i(n)^n \equiv P_i(a)^b \mod p$}
+}
+\end{bzFrame}
+
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{No cancelling polynomial for $n^n$}
+
+\iBzH[1]
+
+\bzText{$\vec{u}_a = (Q_1(a),\ldots,Q_m(a))$}
+
+\iBzH[2]
+
+\bzCenter{$D_a = 
+\begin{pmatrix}
+P_1(a) & P_1(a)^2 & \ldots & P_1(a)^m \\
+P_2(a) & P_2(a)^2 & \ldots & P_2(a)^m \\
+& \vdots && \\
+P_m(a) & P_m(a)^2 & \ldots & P_m(a)^m
+\end{pmatrix}
+$
+}
+}
+
+\iBzH[3]
+
+\bzOn{
+\bzText{Then $\vec{u}_a \cdot D_a \equiv \vec{0} \mod p$, \quad (for all primes $p$)}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzLemma{}{There is $\hat{D}_a$ such that $D_a\hat{D}_a = \det(D_a) I$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{So $\vec{u}_a \cdot \det(D_a) \equiv 0 \mod p$}
+}
+
+\end{bzFrame}
+
+
+\begin{bzFrame}
+\bzOn{
+\bzCenter[bzEB]{(Almost) Vandermonde matrix}
+
+\iBzH[1]
+
+\bzTheorem{}{$\det(D_a) = \prod\limits_{i = 1}^m P_i(a) \cdot \prod\limits_{1 \le i < j \le m} (P_i(a) - P_j(a))$}
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{If $P_i$ are pairwise different then}
+
+\iBzH[0.5]
+
+\bzText{$S(x) = \prod\limits_{i = 1}^m P_i(x) \cdot \prod\limits_{1 \le i < j \le m} (P_i(x) - P_j(x))$ is nonzero}
+}
+
+\iBzH[2]
+
+\bzOn{
+\bzText{But $S(a) \cdot Q_i(a) \equiv 0 \mod p$ \quad for all $a \in \N$ and $1 \le i \le m$} 
+}
+
+\iBzH[1]
+
+\bzOn{
+\bzText{Take big $p$}
+\bzText{and recall that nonzero polynomials have bounded number of zeros}
 }
 \end{bzFrame}
 
